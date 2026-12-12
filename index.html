@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iPhone 18 Pro Max — iOS 27 • A20 Pro (163.4 × 78.0 × 8.75 mm)</title>
+  <style>
+    :root {
+      /* True iPhone 18 Pro Max proportions: 78.0mm wide x 163.4mm tall (ratio ~ 1 : 2.09487) */
+      --phone-w: 390px;
+      --phone-h: calc(var(--phone-w) * 2.09487); /* ~817px exact aspect ratio */
+      --bezel-w: 11px;
+      --outer-radius: 56px;
+      --inner-radius: 46px;
+
+      /* Finish themes: Black, Silver, Glacier, Burgundy */
+      --frame-grad: linear-gradient(145deg, #5a606c 0%, #20232a 32%, #484e5a 68%, #16181e 100%);
+      --frame-highlight: rgba(255, 255, 255, 0.24);
+      --accent: #0a84ff;
+      --screen-brightness: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 12%, #182034 0%, #05070d 78%);
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 12px 28px;
+      overflow-x: hidden;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      z-index: 10;
+    }
+
+    .model-badge {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      color: #e5e5ea;
+    }
+
+    .finish-switcher {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+
+    .finish-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .finish-dot.active {
+      border-color: #ffffff;
+      transform: scale(1.15);
+    }
+
+    /* Hardware Rig with Exact 78.0mm : 163.4mm Aspect Ratio */
+    .device-rig {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+    }
+
+    .left-buttons {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+      margin-right: -1px;
+      z-index: 1;
+    }
+
+    .hw-key {
+      cursor: pointer;
+      transition: transform 0.08s ease, filter 0.12s ease;
+    }
+
+    .hw-key:active {
+      filter: brightness(1.35);
+    }
+
+    .left-key {
+      width: 4px;
+      border-radius: 3px 0 0 3px;
+      background: linear-gradient(180deg, #7c8392, #262930, #686e7c);
+    }
+
+    .left-key:active { transform: translateX(1px); }
+    .key-action { height: 26px; }
+    .key-vol-up { height: 50px; margin-top: 8px; }
+    .key-vol-down { height: 50px; }
+
+    .right-buttons {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 440px;
+      margin-left: -1px;
+      z-index: 1;
+    }
+
+    .right-key {
+      width: 4px;
+      border-radius: 0 3px 3px 0;
+      background: linear-gradient(180deg, #7c8392, #262930, #686e7c);
+    }
+
+    .right-key:active { transform: translateX(-1px); }
+    .key-power { height: 84px; margin-top: 44px; }
+    .key-cam-ctrl {
+      height: 62px;
+      margin-bottom: 44px;
+      background: linear-gradient(180deg, #60a5fa, #1d4ed8, #3b82f6);
+    }
+
+    /* Chassis */
+    .iphone-frame {
+      width: var(--phone-w);
+      height: var(--phone-h);
+      max-width: 92vw;
+      max-height: 84vh;
+      aspect-ratio: 780 / 1634;
+      padding: var(--bezel-w);
+      border-radius: var(--outer-radius);
+      background: var(--frame-grad);
+      box-shadow:
+        0 35px 95px rgba(0, 0, 0, 0.88),
+        0 0 0 1px var(--frame-highlight),
+        inset 0 0 5px rgba(255, 255, 255, 0.32);
+      position: relative;
+      z-index: 2;
+      transition: background 0.35s ease;
+    }
+
+    .oled-panel {
+      width: 100%;
+      height: 100%;
+      border-radius: var(--inner-radius);
+      background: #000000;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      filter: brightness(var(--screen-brightness));
+      transition: filter 0.15s ease;
+    }
+
+    /* Wallpaper */
+    .wallpaper {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 22% 18%, #2563eb 0%, transparent 52%),
+        radial-gradient(circle at 80% 30%, #7c3aed 0%, transparent 54%),
+        radial-gradient(circle at 48% 86%, #0284c7 0%, transparent 58%),
+        linear-gradient(180deg, #070b1d 0%, #050712 100%);
+      z-index: 0;
+    }
+
+    /* Always-On Display / Screen Off */
+    .aod-overlay {
+      position: absolute;
+      inset: 0;
+      background: #000000;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .oled-panel.is-off .aod-overlay {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .aod-time {
+      font-size: 4.2rem;
+      font-weight: 200;
+      color: rgba(255, 255, 255, 0.36);
+      letter-spacing: -0.03em;
+    }
+
+    .aod-sub {
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.28);
+    }
+
+    /* Top Status Bar + Compact Dynamic Island */
+    .status-bar {
+      position: relative;
+      z-index: 65;
+      height: 46px;
+      padding: 12px 22px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .status-left {
+      width: 60px;
+      white-space: nowrap;
+    }
+
+    .dynamic-island {
+      height: 26px;
+      min-width: 98px;
+      padding: 0 11px;
+      background: #000000;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
+      overflow: hidden;
+    }
+
+    .dynamic-island.expanded {
+      min-width: 248px;
+      height: 54px;
+      border-radius: 24px;
+      padding: 0 15px;
+      justify-content: space-between;
+    }
+
+    .island-cam {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #60a5fa, #090d16 72%);
+      flex-shrink: 0;
+    }
+
+    .island-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #f3f4f6;
+      white-space: nowrap;
+      display: none;
+    }
+
+    .dynamic-island.active-msg .island-label,
+    .dynamic-island.expanded .island-label {
+      display: inline-block;
+    }
+
+    .status-right {
+      width: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 5px;
+      font-size: 0.7rem;
+      cursor: pointer;
+    }
+
+    .batt-box {
+      width: 21px;
+      height: 11px;
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      border-radius: 3px;
+      padding: 1px;
+      display: flex;
+      align-items: center;
+    }
+
+    .batt-level {
+      width: 92%;
+      height: 100%;
+      background: #30d158;
+      border-radius: 1.5px;
+    }
+
+    /* Lock Screen */
+    .lock-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 45;
+      padding: 66px 22px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(3px);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+    }
+
+    .lock-screen.unlocked {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .lock-date {
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .lock-clock {
+      font-size: 4.5rem;
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      text-align: center;
+      margin-top: 4px;
+      background: linear-gradient(180deg, #ffffff 35%, rgba(255, 255, 255, 0.72) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .lock-bottom {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .lock-row {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 10px;
+    }
+
+    .lock-round-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(20, 22, 32, 0.65);
+      backdrop-filter: blur(14px);
+      color: #ffffff;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .lock-round-btn.on {
+      background: #ffffff;
+      color: #000000;
+    }
+
+    .unlock-btn {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(16px);
+      color: #ffffff;
+      padding: 9px 22px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Home Screen */
+    .home-screen {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      padding: 12px 18px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .widget-banner {
+      background: rgba(20, 25, 42, 0.68);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 22px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px 10px;
+      margin-bottom: auto;
+    }
+
+    .app-icon-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .app-tile {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.38);
+      transition: transform 0.14s ease;
+    }
+
+    .app-icon-wrap:active .app-tile {
+      transform: scale(0.88);
+    }
+
+    .app-name {
+      font-size: 0.66rem;
+      font-weight: 500;
+      color: #f4f4f6;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+      white-space: nowrap;
+    }
+
+    .dock-bar {
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 26px;
+      padding: 9px 12px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .dock-bar .app-tile {
+      width: 52px;
+      height: 52px;
+    }
+
+    /* App Window */
+    .app-view {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      background: #0c0d12;
+      border-radius: var(--inner-radius);
+      padding-top: 50px;
+      padding-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      transform: scale(0.88);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+
+    .app-view.open {
+      transform: scale(1);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .app-top {
+      padding: 8px 16px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .app-top h2 {
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .pill-action {
+      background: rgba(255, 255, 255, 0.14);
+      border: none;
+      color: #ffffff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .app-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Control Center */
+    .cc-sheet {
+      position: absolute;
+      inset: 0;
+      z-index: 55;
+      background: rgba(10, 12, 20, 0.84);
+      backdrop-filter: blur(26px);
+      padding: 56px 18px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+
+    .cc-sheet.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .cc-box {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 12px;
+      color: #ffffff;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .cc-box.active {
+      background: #0a84ff;
+    }
+
+    /* Home Bar */
+    .home-bar-zone {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 22px;
+      z-index: 75;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .home-bar-pill {
+      width: 128px;
+      height: 4.5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+    }
+
+    /* Calculator & App Helpers */
+    .calc-screen {
+      background: #1c1c1e;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: right;
+      font-size: 2.2rem;
+      font-weight: 300;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .calc-pad {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+    }
+
+    .c-btn {
+      border: none;
+      border-radius: 50%;
+      aspect-ratio: 1;
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #ffffff;
+      background: #2c2c2e;
+      cursor: pointer;
+    }
+
+    .c-btn.op { background: #ff9f0a; }
+    .c-btn.fn { background: #636366; color: #000000; }
+
+    .notes-area {
+      width: 100%;
+      flex: 1;
+      background: #1c1c1e;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 12px;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      resize: none;
+      outline: none;
+    }
+
+    .spec-card {
+      background: #1c1c1e;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+
+    .spec-card strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #38bdf8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <span class="model-badge">iPhone 18 Pro Max • 163.4 × 78.0 × 8.75 mm • 6.9" OLED • A20 Pro • iOS 27</span>
+    <div class="finish-switcher" title="Switch iPhone 18 Pro Max Titanium Finish">
+      <button type="button" class="finish-dot active" data-finish="black" style="background:#262930;" title="Black"></button>
+      <button type="button" class="finish-dot" data-finish="silver" style="background:#d1d5db;" title="Silver"></button>
+      <button type="button" class="finish-dot" data-finish="glacier" style="background:#7dd3fc;" title="Glacier"></button>
+      <button type="button" class="finish-dot" data-finish="burgundy" style="background:#881337;" title="Burgundy"></button>
+    </div>
+  </div>
+
+  <div class="device-rig">
+    <!-- Left Hardware Buttons -->
+    <div class="left-buttons">
+      <div class="hw-key left-key key-action" id="btnAction" title="Action Button"></div>
+      <div class="hw-key left-key key-vol-up" id="btnVolUp" title="Volume Up"></div>
+      <div class="hw-key left-key key-vol-down" id="btnVolDown" title="Volume Down"></div>
+    </div>
+
+    <!-- iPhone 18 Pro Max Chassis -->
+    <div class="iphone-frame" id="iphoneFrame">
+      <div class="oled-panel" id="oledPanel">
+        <div class="wallpaper"></div>
+
+        <!-- Always-On Display / Screen Off -->
+        <div class="aod-overlay" id="aodOverlay">
+          <div class="aod-time" id="aodTime">14:27</div>
+          <div class="aod-sub">Tap screen or side button to wake</div>
+        </div>
+
+        <!-- Status Bar & Dynamic Island -->
+        <div class="status-bar">
+          <div class="status-left" id="statusClock">14:27</div>
+          <div class="dynamic-island" id="dynamicIsland" title="Tap Dynamic Island">
+            <div class="island-cam"></div>
+            <span class="island-label" id="islandLabel">iOS 27 • A20 Pro</span>
+          </div>
+          <div class="status-right" id="openCC" title="Control Center">
+            <span>5G</span>
+            <div class="batt-box"><div class="batt-level"></div></div>
+          </div>
+        </div>
+
+        <!-- Lock Screen -->
+        <div class="lock-screen" id="lockScreen">
+          <div>
+            <div class="lock-date" id="lockDate">Saturday, December 12</div>
+            <div class="lock-clock" id="lockClock">14:27</div>
+          </div>
+          <div class="lock-bottom">
+            <div class="lock-row">
+              <button type="button" class="lock-round-btn" id="lockFlashBtn" title="Flashlight">🔦</button>
+              <button type="button" class="lock-round-btn" id="lockCameraBtn" title="Camera">📷</button>
+            </div>
+            <button type="button" class="unlock-btn" id="unlockBtn">Tap to Unlock</button>
+          </div>
+        </div>
+
+        <!-- Home Screen -->
+        <div class="home-screen">
+          <div class="widget-banner">
+            <div>
+              <div style="font-size:0.8rem; font-weight:600;">Quezon City</div>
+              <div style="font-size:1.85rem; font-weight:300; line-height:1.1;">28°</div>
+              <div style="font-size:0.7rem; color:#aeaeb2;">Super Retina XDR • 120Hz ProMotion</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:1.6rem;">🌤️</div>
+              <div style="font-size:0.68rem; color:#38bdf8; margin-top:4px;">iOS 27 • 2868×1320</div>
+            </div>
+          </div>
+
+          <div class="app-grid">
+            <div class="app-icon-wrap" data-app="calculator">
+              <div class="app-tile" style="background:linear-gradient(135deg,#ff9f0a,#ea580c);">🧮</div>
+              <span class="app-name">Calculator</span>
+            </div>
+            <div class="app-icon-wrap" data-app="notes">
+              <div class="app-tile" style="background:linear-gradient(135deg,#facc15,#eab308); color:#000;">📝</div>
+              <span class="app-name">Notes</span>
+            </div>
+            <div class="app-icon-wrap" data-app="camera">
+              <div class="app-tile" style="background:linear-gradient(135deg,#3f3f46,#18181b);">📷</div>
+              <span class="app-name">Camera</span>
+            </div>
+            <div class="app-icon-wrap" data-app="clock">
+              <div class="app-tile" style="background:#18181b;">⏱️</div>
+              <span class="app-name">Clock</span>
+            </div>
+            <div class="app-icon-wrap" data-app="music">
+              <div class="app-tile" style="background:linear-gradient(135deg,#fb7185,#e11d48);">🎵</div>
+              <span class="app-name">Music</span>
+            </div>
+            <div class="app-icon-wrap" data-app="weather">
+              <div class="app-tile" style="background:linear-gradient(135deg,#38bdf8,#0284c7);">🌤️</div>
+              <span class="app-name">Weather</span>
+            </div>
+            <div class="app-icon-wrap" data-app="photos">
+              <div class="app-tile" style="background:linear-gradient(135deg,#f43f5e,#8b5cf6,#06b6d4);">🌸</div>
+              <span class="app-name">Photos</span>
+            </div>
+            <div class="app-icon-wrap" data-app="specs">
+              <div class="app-tile" style="background:linear-gradient(135deg,#71717a,#3f3f46);">⚙️</div>
+              <span class="app-name">Specs</span>
+            </div>
+          </div>
+
+          <div class="dock-bar">
+            <div class="app-icon-wrap" data-app="phone">
+              <div class="app-tile" style="background:linear-gradient(135deg,#30d158,#15803d);">📞</div>
+            </div>
+            <div class="app-icon-wrap" data-app="safari">
+              <div class="app-tile" style="background:linear-gradient(135deg,#0a84ff,#1d4ed8);">🧭</div>
+            </div>
+            <div class="app-icon-wrap" data-app="messages">
+              <div class="app-tile" style="background:linear-gradient(135deg,#34d399,#059669);">💬</div>
+            </div>
+            <div class="app-icon-wrap" data-app="specs">
+              <div class="app-tile" style="background:linear-gradient(135deg,#a855f7,#4f46e5);">📱</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- App View -->
+        <div class="app-view" id="appView">
+          <div class="app-top">
+            <h2 id="appViewTitle">App</h2>
+            <button type="button" class="pill-action" id="closeAppBtn">Done</button>
+          </div>
+          <div class="app-content" id="appContent"></div>
+        </div>
+
+        <!-- Control Center -->
+        <div class="cc-sheet" id="ccSheet">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:0.98rem;">Control Center</strong>
+            <button type="button" class="pill-action" id="closeCCBtn">Close</button>
+          </div>
+          <div class="cc-grid">
+            <button type="button" class="cc-box active" id="ccWifi">
+              <span>📶</span>
+              <strong style="font-size:0.8rem;">Wi-Fi 7 (N1)</strong>
+              <span style="font-size:0.68rem; opacity:0.85;">Connected</span>
+            </button>
+            <button type="button" class="cc-box active" id="ccBT">
+              <span>🟦</span>
+              <strong style="font-size:0.8rem;">Bluetooth 6</strong>
+              <span style="font-size:0.68rem; opacity:0.85;">Active</span>
+            </button>
+            <button type="button" class="cc-box" id="ccFlash">
+              <span>🔦</span>
+              <strong style="font-size:0.8rem;">Flashlight</strong>
+              <span style="font-size:0.68rem; opacity:0.85;">Off</span>
+            </button>
+            <button type="button" class="cc-box" id="ccLock">
+              <span>🔒</span>
+              <strong style="font-size:0.8rem;">Lock iPhone</strong>
+              <span style="font-size:0.68rem; opacity:0.85;">Tap to Lock</span>
+            </button>
+          </div>
+          <div style="background:rgba(255,255,255,0.1); border-radius:16px; padding:12px;">
+            <div style="font-size:0.72rem; color:#aeaeb2; margin-bottom:6px;">Brightness</div>
+            <input type="range" id="brightRange" min="35" max="100" value="100" style="width:100%;" />
+          </div>
+        </div>
+
+        <!-- Home Indicator -->
+        <div class="home-bar-zone" id="homeBarZone" title="Home">
+          <div class="home-bar-pill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Hardware Buttons -->
+    <div class="right-buttons">
+      <div class="hw-key right-key key-power" id="btnPower" title="Side Button"></div>
+      <div class="hw-key right-key key-cam-ctrl" id="btnCamCtrl" title="Camera Control"></div>
+    </div>
+  </div>
+
+  <script>
+    const frameEl = document.getElementById("iphoneFrame");
+    const panelEl = document.getElementById("oledPanel");
+    const lockEl = document.getElementById("lockScreen");
+    const appViewEl = document.getElementById("appView");
+    const appTitleEl = document.getElementById("appViewTitle");
+    const appContentEl = document.getElementById("appContent");
+    const islandEl = document.getElementById("dynamicIsland");
+    const islandLabelEl = document.getElementById("islandLabel");
+    const ccSheetEl = document.getElementById("ccSheet");
+
+    let powered = true;
+    let locked = true;
+    let flashState = false;
+    let vol = 75;
+    let gallery = [
+      { label: "48MP Fusion • f/1.8", bg: "linear-gradient(135deg,#00f5d4,#2563eb)" },
+      { label: "4x Telephoto • 100mm", bg: "linear-gradient(135deg,#9333ea,#ec4899)" }
+    ];
+    let noteText = localStorage.getItem("ip18_promax_note") || "iPhone 18 Pro Max Notes\n• 6.9\" OLED (2868×1320, 460 ppi)\n• A20 Pro Chip + Apple C2 & N1\n• 48MP Pro Fusion (f/1.48–f/4.0)";
+    let msgs = [
+      { dir: "in", text: "iPhone 18 Pro Max with A20 Pro & iOS 27 is live!" },
+      { dir: "out", text: "163.4 × 78.0 × 8.75 mm chassis and 6.9\" display." }
+    ];
+
+    const finishes = {
+      black: "linear-gradient(145deg, #5a606c 0%, #20232a 32%, #484e5a 68%, #16181e 100%)",
+      silver: "linear-gradient(145deg, #f3f4f6 0%, #9ca3af 35%, #e5e7eb 70%, #6b7280 100%)",
+      glacier: "linear-gradient(145deg, #bae6fd 0%, #0369a1 35%, #7dd3fc 70%, #0c4a6e 100%)",
+      burgundy: "linear-gradient(145deg, #fda4af 0%, #4c0519 35%, #be123c 70%, #2a040e 100%)"
+    };
+
+    document.querySelectorAll(".finish-dot").forEach((dot) => {
+      dot.addEventListener("click", () => {
+        document.querySelectorAll(".finish-dot").forEach((d) => d.classList.remove("active"));
+        dot.classList.add("active");
+        frameEl.style.background = finishes[dot.dataset.finish];
+        pingIsland(`Finish: ${dot.dataset.finish.toUpperCase()}`);
+      });
+    });
+
+    function syncClocks() {
+      const now = new Date();
+      const hm = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false });
+      const dt = now.toLocaleDateString([], { weekday: "long", month: "long", day: "numeric" });
+      document.getElementById("statusClock").textContent = hm;
+      document.getElementById("lockClock").textContent = hm;
+      document.getElementById("aodTime").textContent = hm;
+      document.getElementById("lockDate").textContent = dt;
+    }
+    syncClocks();
+    setInterval(syncClocks, 1000);
+
+    let islandTimer = null;
+    function pingIsland(text) {
+      islandLabelEl.textContent = text;
+      islandEl.classList.add("active-msg", "expanded");
+      clearTimeout(islandTimer);
+      islandTimer = setTimeout(() => islandEl.classList.remove("expanded"), 2100);
+    }
+
+    islandEl.addEventListener("click", () => islandEl.classList.toggle("expanded"));
+
+    function setPower(state) {
+      powered = state;
+      panelEl.classList.toggle("is-off", !powered);
+      if (!powered) ccSheetEl.classList.remove("open");
+    }
+
+    document.getElementById("btnPower").addEventListener("click", () => {
+      if (powered) {
+        locked = true;
+        lockEl.classList.remove("unlocked");
+        appViewEl.classList.remove("open");
+        setPower(false);
+      } else {
+        setPower(true);
+      }
+    });
+
+    document.getElementById("aodOverlay").addEventListener("click", () => setPower(true));
+
+    document.getElementById("unlockBtn").addEventListener("click", () => {
+      locked = false;
+      lockEl.classList.add("unlocked");
+      pingIsland("Unlocked");
+    });
+
+    function setFlash(next) {
+      flashState = typeof next === "boolean" ? next : !flashState;
+      document.getElementById("lockFlashBtn").classList.toggle("on", flashState);
+      document.getElementById("ccFlash").classList.toggle("active", flashState);
+      document.getElementById("ccFlash").querySelector("span:last-child").textContent = flashState ? "On" : "Off";
+      pingIsland(flashState ? "Flashlight On" : "Flashlight Off");
+    }
+
+    document.getElementById("lockFlashBtn").addEventListener("click", () => setFlash());
+    document.getElementById("ccFlash").addEventListener("click", () => setFlash());
+
+    document.getElementById("btnAction").addEventListener("click", () => {
+      if (!powered) setPower(true);
+      setFlash();
+    });
+
+    document.getElementById("btnVolUp").addEventListener("click", () => {
+      if (!powered) setPower(true);
+      vol = Math.min(100, vol + 10);
+      pingIsland(`Volume ${vol}%`);
+    });
+
+    document.getElementById("btnVolDown").addEventListener("click", () => {
+      if (!powered) setPower(true);
+      vol = Math.max(0, vol - 10);
+      pingIsland(`Volume ${vol}%`);
+    });
+
+    function launchUnlocked(appName) {
+      if (!powered) setPower(true);
+      locked = false;
+      lockEl.classList.add("unlocked");
+      openApp(appName);
+    }
+
+    document.getElementById("btnCamCtrl").addEventListener("click", () => launchUnlocked("camera"));
+    document.getElementById("lockCameraBtn").addEventListener("click", () => launchUnlocked("camera"));
+
+    document.getElementById("openCC").addEventListener("click", () => {
+      if (!locked) ccSheetEl.classList.add("open");
+    });
+    document.getElementById("closeCCBtn").addEventListener("click", () => ccSheetEl.classList.remove("open"));
+    document.getElementById("ccLock").addEventListener("click", () => {
+      ccSheetEl.classList.remove("open");
+      appViewEl.classList.remove("open");
+      locked = true;
+      lockEl.classList.remove("unlocked");
+    });
+    document.getElementById("ccWifi").addEventListener("click", function () {
+      this.classList.toggle("active");
+      this.querySelector("span:last-child").textContent = this.classList.contains("active") ? "Connected" : "Off";
+    });
+    document.getElementById("ccBT").addEventListener("click", function () {
+      this.classList.toggle("active");
+      this.querySelector("span:last-child").textContent = this.classList.contains("active") ? "Active" : "Off";
+    });
+    document.getElementById("brightRange").addEventListener("input", (e) => {
+      document.documentElement.style.setProperty("--screen-brightness", String(Number(e.target.value) / 100));
+    });
+
+    document.getElementById("homeBarZone").addEventListener("click", () => {
+      if (ccSheetEl.classList.contains("open")) {
+        ccSheetEl.classList.remove("open");
+        return;
+      }
+      if (locked) {
+        locked = false;
+        lockEl.classList.add("unlocked");
+        pingIsland("Unlocked");
+        return;
+      }
+      appViewEl.classList.remove("open");
+    });
+
+    document.getElementById("closeAppBtn").addEventListener("click", () => appViewEl.classList.remove("open"));
+
+    document.querySelectorAll(".app-icon-wrap").forEach((el) => {
+      el.addEventListener("click", () => openApp(el.dataset.app));
+    });
+
+    function openApp(id) {
+      appContentEl.innerHTML = "";
+      appViewEl.classList.add("open");
+
+      if (id === "calculator") {
+        appTitleEl.textContent = "Calculator";
+        let val = "0";
+        const scr = document.createElement("div");
+        scr.className = "calc-screen";
+        scr.textContent = val;
+        const pad = document.createElement("div");
+        pad.className = "calc-pad";
+        const btns = [
+          ["C","fn"],["±","fn"],["%","fn"],["÷","op"],
+          ["7",""],["8",""],["9",""],["×","op"],
+          ["4",""],["5",""],["6",""],["−","op"],
+          ["1",""],["2",""],["3",""],["+","op"],
+          ["0",""],[".",""],["⌫","fn"],["=","op"]
+        ];
+        btns.forEach(([t, c]) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "c-btn " + c;
+          b.textContent = t;
+          b.addEventListener("click", () => {
+            if (t === "C") val = "0";
+            else if (t === "⌫") val = val.length > 1 ? val.slice(0, -1) : "0";
+            else if (t === "±") val = val.startsWith("-") ? val.slice(1) : (val !== "0" ? "-" + val : "0");
+            else if (t === "=") {
+              try {
+                const exp = val.replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-");
+                const res = Function('"use strict";return (' + exp + ')')();
+                val = Number.isFinite(res) ? String(Number(res.toFixed(8))) : "Error";
+              } catch {
+                val = "Error";
+              }
+            } else {
+              val = (val === "0" || val === "Error") ? (["+","−","×","÷","%"].includes(t) ? "0" + t : t) : val + t;
+            }
+            scr.textContent = val;
+          });
+          pad.appendChild(b);
+        });
+        appContentEl.append(scr, pad);
+      } else if (id === "notes") {
+        appTitleEl.textContent = "Notes";
+        const ta = document.createElement("textarea");
+        ta.className = "notes-area";
+        ta.value = noteText;
+        ta.addEventListener("input", () => {
+          noteText = ta.value;
+          localStorage.setItem("ip18_promax_note", noteText);
+        });
+        appContentEl.appendChild(ta);
+      } else if (id === "camera") {
+        appTitleEl.textContent = "48MP Pro Fusion";
+        let ap = "f/1.8";
+        appContentEl.innerHTML = `
+          <div style="flex:1; background:radial-gradient(circle,#1e293b,#070b14); border-radius:18px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; align-items:center;">
+            <div style="font-size:0.7rem; background:rgba(0,0,0,0.55); padding:4px 10px; border-radius:999px;" id="camMeta">Main • 24mm • ${ap} • Up to 40x</div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="pill-action" data-ap="f/1.48">f/1.48</button>
+              <button type="button" class="pill-action" data-ap="f/1.8">f/1.8</button>
+              <button type="button" class="pill-action" data-ap="f/2.8">f/2.8</button>
+              <button type="button" class="pill-action" data-ap="f/4.0">f/4.0</button>
+            </div>
+            <button type="button" id="shutterSnap" style="width:58px; height:58px; border-radius:50%; background:#fff; border:4px solid rgba(255,255,255,0.35); cursor:pointer;"></button>
+          </div>
+        `;
+        appContentEl.querySelectorAll("[data-ap]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            ap = btn.dataset.ap;
+            appContentEl.querySelector("#camMeta").textContent = `Main • 24mm • ${ap} • Up to 40x`;
+          });
+        });
+        appContentEl.querySelector("#shutterSnap").addEventListener("click", () => {
+          const h1 = Math.floor(Math.random() * 360);
+          const h2 = Math.floor(Math.random() * 360);
+          gallery.unshift({
+            label: `48MP • ${ap}`,
+            bg: `linear-gradient(135deg,hsl(${h1},82%,55%),hsl(${h2},82%,45%))`
+          });
+          pingIsland(`Captured (${ap})`);
+        });
+      } else if (id === "photos") {
+        appTitleEl.textContent = "Photos";
+        const g = document.createElement("div");
+        g.style.cssText = "display:grid; grid-template-columns:repeat(2,1fr); gap:10px;";
+        gallery.forEach((item) => {
+          const card = document.createElement("div");
+          card.style.cssText = `height:115px; border-radius:14px; background:${item.bg}; padding:10px; display:flex; align-items:flex-end; font-size:0.72rem; font-weight:600;`;
+          card.textContent = item.label;
+          g.appendChild(card);
+        });
+        appContentEl.appendChild(g);
+      } else if (id === "messages") {
+        appTitleEl.textContent = "Messages";
+        const box = document.createElement("div");
+        box.style.cssText = "flex:1; display:flex; flex-direction:column; gap:8px; overflow-y:auto;";
+        const draw = () => {
+          box.innerHTML = "";
+          msgs.forEach((m) => {
+            const b = document.createElement("div");
+            b.style.cssText = `padding:9px 13px; border-radius:16px; max-width:82%; font-size:0.82rem; ${m.dir === "out" ? "background:#0a84ff; align-self:flex-end;" : "background:#262629; align-self:flex-start;"}`;
+            b.textContent = m.text;
+            box.appendChild(b);
+          });
+          box.scrollTop = box.scrollHeight;
+        };
+        draw();
+        const row = document.createElement("div");
+        row.style.cssText = "display:flex; gap:6px;";
+        row.innerHTML = `<input id="mTxt" type="text" placeholder="iMessage" style="flex:1; background:#1c1c1e; border:1px solid rgba(255,255,255,0.14); border-radius:10px; padding:8px 10px; color:#fff; font-size:0.8rem; outline:none;" /><button type="button" class="pill-action" id="mSend" style="background:#0a84ff;">Send</button>`;
+        appContentEl.append(box, row);
+        row.querySelector("#mSend").addEventListener("click", () => {
+          const inp = row.querySelector("#mTxt");
+          if (!inp.value.trim()) return;
+          msgs.push({ dir: "out", text: inp.value.trim() });
+          inp.value = "";
+          draw();
+        });
+      } else if (id === "phone") {
+        appTitleEl.textContent = "Phone";
+        let num = "";
+        const d = document.createElement("div");
+        d.style.cssText = "text-align:center; font-size:1.5rem; font-weight:600; min-height:32px; letter-spacing:2px;";
+        const grid = document.createElement("div");
+        grid.style.cssText = "display:grid; grid-template-columns:repeat(3,1fr); gap:8px;";
+        ["1","2","3","4","5","6","7","8","9","*","0","#"].forEach((k) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "c-btn";
+          b.textContent = k;
+          b.addEventListener("click", () => {
+            if (num.length < 14) num += k;
+            d.textContent = num;
+          });
+          grid.appendChild(b);
+        });
+        const callB = document.createElement("button");
+        callB.type = "button";
+        callB.style.cssText = "background:#30d158; border:none; border-radius:999px; padding:11px; color:#fff; font-weight:700; cursor:pointer;";
+        callB.textContent = "📞 Call";
+        callB.addEventListener("click", () => { if (num) pingIsland(`Calling ${num}`); });
+        appContentEl.append(d, grid, callB);
+      } else if (id === "clock") {
+        appTitleEl.textContent = "Clock";
+        let ms = 0, iv = null;
+        const out = document.createElement("div");
+        out.style.cssText = "font-size:2.3rem; font-weight:300; text-align:center; margin:16px 0; font-variant-numeric:tabular-nums;";
+        out.textContent = "00:00.0";
+        const start = document.createElement("button");
+        start.type = "button";
+        start.className = "pill-action";
+        start.style.cssText = "background:#0a84ff; padding:9px 18px;";
+        start.textContent = "Start";
+        const reset = document.createElement("button");
+        reset.type = "button";
+        reset.className = "pill-action";
+        reset.style.padding = "9px 18px;";
+        reset.textContent = "Reset";
+        start.addEventListener("click", () => {
+          if (iv) { clearInterval(iv); iv = null; start.textContent = "Start"; }
+          else {
+            start.textContent = "Stop";
+            iv = setInterval(() => {
+              ms += 100;
+              const s = Math.floor(ms / 1000);
+              out.textContent = `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}.${Math.floor((ms % 1000) / 100)}`;
+            }, 100);
+          }
+        });
+        reset.addEventListener("click", () => { clearInterval(iv); iv = null; ms = 0; start.textContent = "Start"; out.textContent = "00:00.0"; });
+        const bar = document.createElement("div");
+        bar.style.cssText = "display:flex; gap:10px; justify-content:center;";
+        bar.append(start, reset);
+        appContentEl.append(out, bar);
+      } else if (id === "safari") {
+        appTitleEl.textContent = "Safari";
+        appContentEl.innerHTML = `
+          <div style="display:flex; gap:6px;">
+            <input id="sInp" type="text" placeholder="Search or website..." style="flex:1; background:#1c1c1e; border:1px solid rgba(255,255,255,0.14); border-radius:10px; padding:8px 10px; color:#fff; font-size:0.8rem; outline:none;" />
+            <button type="button" class="pill-action" id="sGo" style="background:#0a84ff;">Go</button>
+          </div>
+          <div class="spec-card" id="sOut"><strong>iPhone 18 Pro Max</strong>6.9-inch OLED • 2868×1320 at 460 ppi • Up to 120Hz ProMotion • Always-On display • IP68</div>
+        `;
+        appContentEl.querySelector("#sGo").addEventListener("click", () => {
+          const q = appContentEl.querySelector("#sInp").value.trim();
+          if (q) appContentEl.querySelector("#sOut").innerHTML = `<strong>Results for "${q}"</strong>Search query indexed on iPhone 18 Pro Max (A20 Pro).`;
+        });
+      } else if (id === "music") {
+        appTitleEl.textContent = "Music";
+        let playing = false;
+        appContentEl.innerHTML = `
+          <div style="background:linear-gradient(135deg,#e11d48,#7c3aed); border-radius:18px; padding:22px; text-align:center;">
+            <div style="font-size:2.4rem;">🎵</div>
+            <div style="font-weight:700; margin-top:8px;">iOS 27 Spatial Audio</div>
+          </div>
+          <button type="button" id="mToggle" style="background:#ff375f; border:none; border-radius:999px; padding:11px; color:#fff; font-weight:700; cursor:pointer;">▶ Play / Pause</button>
+        `;
+        appContentEl.querySelector("#mToggle").addEventListener("click", () => {
+          playing = !playing;
+          pingIsland(playing ? "Playing Audio" : "Audio Paused");
+        });
+      } else if (id === "weather") {
+        appTitleEl.textContent = "Weather";
+        appContentEl.innerHTML = `<div class="spec-card"><strong>Quezon City</strong>28°C • Partly Cloudy • High 31° / Low 24°</div>`;
+      } else if (id === "specs") {
+        appTitleEl.textContent = "iPhone 18 Pro Max Specs";
+        appContentEl.innerHTML = `
+          <div class="spec-card"><strong>Dimensions & Weight</strong>163.4 mm (H) × 78.0 mm (W) × 8.75 mm (D) • 249 g • IP68</div>
+          <div class="spec-card"><strong>Display</strong>6.9-inch Super Retina XDR OLED • 2868×1320 (460 ppi) • 120Hz ProMotion • Always-On • Dynamic Island</div>
+          <div class="spec-card"><strong>Chip & OS</strong>A20 Pro (6-core CPU, 7-core GPU, Dual 16-core Neural Engine) • iOS 27 • Apple C2 & N1</div>
+          <div class="spec-card"><strong>Camera & Battery</strong>48MP Pro Fusion (f/1.48–f/4.0), 48MP Ultra Wide, 48MP Telephoto (4x/8x, up to 40x digital) • 18MP Center Stage • Up to 45 hrs video</div>
+        `;
+      }
+    }
+  </script>
+</body>
+</html>
